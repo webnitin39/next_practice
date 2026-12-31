@@ -2,19 +2,21 @@ import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema({
     name :{
-        type :"string",
+        type :"String",
         required : true,
     },
     email : {
-        type : "string",
+        type : "String",
         required : true,
     },
     age : {
         type : Number,
         required : true,
-        unique : true,
+        
     }
 });
+
+UserSchema.index({email : 1});
 
 const User = mongoose.models.User || mongoose.model("User",UserSchema)
 
